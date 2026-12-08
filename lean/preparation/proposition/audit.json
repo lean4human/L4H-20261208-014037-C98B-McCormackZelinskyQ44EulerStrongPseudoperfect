@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both parities of m, all s=1,5,9,...; no parity or exponent-one restriction.",
+      "clause": "euler_population",
+      "conclusion": "Euler-form membership is exactly the representation in the source.",
+      "definitions": "q prime, q and s congruent to 1 modulo 4, coprime q and m, n=q^s*m^2.",
+      "dependencies": "Mathlib Nat.Prime and Nat.Coprime; congruence via Nat.mod.",
+      "hypotheses": "m>0 and s mod 4=1 imply positive m and s. q prime ensures q>1.",
+      "nonvacuity": "Choose q=5 and s=m=1, which satisfies all four congruence, primality, positivity, and coprimality premises and witnesses n=5.",
+      "quantifiers": "Existential natural q,s,m for each n.",
+      "scope_and_credit": "v4 pp. 18–19 and Zelinsky (2021), §7 p. 47, define this population.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If n belongs to S₁, removing it witnesses ordinary pseudoperfection. Otherwise S₀ is independently required.",
+      "clause": "literal_strong_pseudoperfection",
+      "conclusion": "Both ordinary pseudoperfection and the complementary-divisor condition are encoded.",
+      "definitions": "S₀ is a subset of proper divisors with sum n. S₁ is a subset of divisors, closed under complementary division with sum 2n.",
+      "dependencies": "Mathlib Nat.divisors, Nat.properDivisors and Finset.sum.",
+      "hypotheses": "n>0; the witnesses are separate and membership of n in S₁ is optional.",
+      "nonvacuity": "Perfect numbers satisfy the predicate; 6 is one example.",
+      "quantifiers": "Existential finite sets S₀,S₁; universal over the positive divisors d.",
+      "scope_and_credit": "v4 pp. 5,15,18; OEIS A334405; Wang and Zelinsky use the complementary-divisor condition alone and discuss the ordinary-pseudoperfect implication as open.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "E(X)>0 at X≥5; real cutoffs have identical counts at floor(x).",
+      "clause": "counting_ratio",
+      "conclusion": "The numerator and denominator are E_SP(X) and E(X) respectively.",
+      "definitions": "Filter the positive integers 1 through X by Euler-form membership and by its conjunction with the literal SP predicate, respectively. Cast both counts into real division.",
+      "dependencies": "Mathlib Finset.Icc, filter, card and real division.",
+      "hypotheses": "No assumption of injectivity of Euler representations, as filter counts distinct integers.",
+      "nonvacuity": "The integer 5 ensures eventual positive denominator; finite initial zero denominator values do not affect the limit.",
+      "quantifiers": "For each natural cutoff X, both counts range over all individual integers n with 1≤n≤X; the numerator additionally tests the SP predicate.",
+      "scope_and_credit": "v4 p. 18 counting convention; natural cutoffs preserve the real-cutoff limit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The neither case also covers failure of the quotient to converge.",
+      "clause": "strong_answer",
+      "conclusion": "The target selects the strong alternative and explicitly excludes the two others. Uniqueness of limits separates 0 and 1.",
+      "definitions": "Strong is limit 0, weak is limit 1, neither is the conjunction of their negations.",
+      "dependencies": "Mathlib Tendsto and real topology. The target imports Mathlib only.",
+      "hypotheses": "Real-valued quotient; atTop on natural cutoffs; the limit is independent of finite initial values.",
+      "nonvacuity": "The denominator contains all primes q congruent to 1 modulo 4, and 5 already guarantees eventual positivity.",
+      "quantifiers": "Limit as X tends to infinity, with no additional conditions on Euler-form integers.",
+      "scope_and_credit": "Question 44 asks the three-way classification. TrureTuring PR #31740, fixed revision 5946c2135a8058501e3e5253290a7f766ae1443c, proves limit 0 for a larger complementary-divisor numerator; taking a subset preserves the zero limit. v4 asks the question openly.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "532af50d4386b9d1be1b5d1b8228f3c7704b15b4e44dc52976237b6818967591",
+  "repository": "lean4human/L4H-20261208-014037-C98B-McCormackZelinskyQ44EulerStrongPseudoperfect",
+  "reviewer_operation": "site-review-sl5XN6ljkkkYcDQnmdUt7uB01viHWYfElXqM_2Esuvs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Independent reading of arXiv:2312.11661v4 §4 and pp. 5,15,18–19 confirms the exact population, literal two-part strong pseudoperfection predicate, counting convention and all three classifications. The chosen zero-limit proposition is a specific full answer. The same question appears in v1 as Question 45. Fixed Git source and Target.lean bytes and registered bilingual reading were compared, including the prior-credit scope. The existing upstream result on the larger numerator implies the literal version by an explicit squeeze argument.",
+  "source_digest": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842",
+  "target_id": "proposition"
+}
