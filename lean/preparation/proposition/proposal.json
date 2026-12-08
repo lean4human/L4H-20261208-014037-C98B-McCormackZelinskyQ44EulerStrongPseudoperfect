@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $E$ be the set of positive integers $q^s m^2$ with $q$ prime, $s,m$ positive integers, $q\\equiv s\\equiv 1\\pmod 4$ and $\\gcd(q,m)=1$.",
+      "id": "euler_population",
+      "lean_fragment": "def q44EulerForm (n : ℕ) : Prop :=\n  ∃ q s m : ℕ, q.Prime ∧ q % 4 = 1 ∧ s % 4 = 1 ∧ 0 < m ∧\n    Nat.Coprime q m ∧ n = q ^ s * m ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Following the wording on pp. 5 and 15, a strongly pseudoperfect positive integer $n$ is pseudoperfect (some subset $S_0$ of its positive proper divisors sums to $n$) and has a subset $S_1$ of its positive divisors summing to $2n$ with $d\\in S_1$ if and only if $n/d\\in S_1$ for every positive divisor $d$ of $n$. As specified on p. 18, membership of $n$ in $S_1$ is optional.",
+      "id": "literal_strong_pseudoperfection",
+      "lean_fragment": "def q44StronglyPseudoperfect (n : ℕ) : Prop :=\n  0 < n ∧\n    (∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ (∑ d ∈ S₀, d) = n) ∧\n    (∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S₁ ↔ n / d ∈ S₁) ∧ (∑ d ∈ S₁, d) = 2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a set $A$ of positive integers, write $A(x)=\\#\\{n\\in A:n\\le x\\}$.",
+      "id": "counting_ratio",
+      "lean_fragment": "noncomputable def q44EulerCount (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter q44EulerForm).card\n\nnoncomputable def q44StronglyPseudoperfectEulerCount (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => q44EulerForm n ∧ q44StronglyPseudoperfect n)).card\n\nnoncomputable def q44RelativeDensity (X : ℕ) : ℝ :=\n  (q44StronglyPseudoperfectEulerCount X : ℝ) / q44EulerCount X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is being strongly pseudoperfect a strong restriction, a weak restriction, or neither in $E$? Put $R(x)=E_{\\mathrm{SP}}(x)/E(x)$. The restriction is strong if $R(x)$ tends to $0$ as $x\\to\\infty$, weak if it tends to $1$, and neither if it tends to neither endpoint, including when the limit does not exist. The Lean target tests the strong answer by requiring convergence to $0$ and excluding the other two cases.",
+      "id": "strong_answer",
+      "lean_fragment": "def q44StrongRestriction : Prop :=\n  Tendsto q44RelativeDensity atTop (𝓝 0)\n\ndef q44WeakRestriction : Prop :=\n  Tendsto q44RelativeDensity atTop (𝓝 1)\n\ndef q44NeitherRestriction : Prop :=\n  ¬ q44StrongRestriction ∧ ¬ q44WeakRestriction\n\ndef wishpool_target_prop : Prop :=\n  q44StrongRestriction ∧ ¬ q44WeakRestriction ∧ ¬ q44NeitherRestriction",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7961d5a728fc7214e2472c7f863866dbe5c13d6a",
+  "reading": {
+    "en": {
+      "contribution": "Formalizes the three-way classification in Question 44 by selecting the strong answer: the literal strongly pseudoperfect Euler forms have relative density zero. The two other classifications are excluded explicitly.",
+      "credit": "Joshua Zelinsky introduced the Euler-relative strong and weak criteria in 2021. McCormack and Zelinsky’s Proposition 37 supplies the prime-extension obstruction. Amiram Eldar suggested the complementary-divisor condition (OEIS A334405), and McCormack and Zelinsky introduced the name. Wang and Zelinsky’s Corollary 7 proves infinitude of odd examples under the complementary-divisor definition. TrureTuring PR #31740 proves the zero-density result for the larger numerator defined by that condition. This also bounds the numerator using the ordinary pseudoperfect requirement in the wording of v4, p. 15.",
+      "motivation": "Every odd perfect number has the Euler form and satisfies strong pseudoperfection. Relative density measures the strength of this necessary condition in the population used by the authors.",
+      "statement": "Let $E$ be the set of positive integers $q^s m^2$ with $q$ prime, $s,m$ positive integers, $q\\equiv s\\equiv 1\\pmod 4$ and $\\gcd(q,m)=1$. Let $E_{\\mathrm{SP}}$ be the subset of strongly pseudoperfect elements of $E$. For a set $A$ of positive integers, write $A(x)=\\#\\{n\\in A:n\\le x\\}$.\n\nIs being strongly pseudoperfect a strong restriction, a weak restriction, or neither in $E$? Put $R(x)=E_{\\mathrm{SP}}(x)/E(x)$. The restriction is strong if $R(x)$ tends to $0$ as $x\\to\\infty$, weak if it tends to $1$, and neither if it tends to neither endpoint, including when the limit does not exist. The Lean target tests the strong answer by requiring convergence to $0$ and excluding the other two cases.",
+      "title": "McCormack–Zelinsky Question 44 on strong pseudoperfection among Euler forms"
+    },
+    "zh": {
+      "contribution": "形式化第 44 问的三类判据，选定强限制这一答案，要求强伪完全 Euler 形式数的相对密度趋于零，并明确排除其余两类。",
+      "credit": "Tim McCormack 与 Joshua Zelinsky 于 2023 年 v1 第 45 问提出该问题，2026 年 v4 改为第 44 问。Joshua Zelinsky 2021 年给出 Euler 相对密度判据，原论文命题 37 给出素数延拓限制。Amiram Eldar 提出互补因数条件。Wang 与 Zelinsky 的推论 7 证明互补因数定义下奇例无穷。TrureTuring PR #31740 的固定 Lean 定理证明较大分子的相对密度为零，由计数单调性得到原文定义对应的结论。",
+      "motivation": "奇完全数必具有 Euler 形式且为强伪完全数。原文以 Euler 形式总体中的相对密度衡量这一必要条件的限制强度。",
+      "statement": "令 $E$ 为形如 $q^s m^2$ 的正整数集合，其中 $q$ 为素数，$s,m$ 为正整数，$q\\equiv s\\equiv 1\\pmod 4$，且 $\\gcd(q,m)=1$。令 $E_{\\mathrm{SP}}$ 为 $E$ 中的强伪完全数集合。对正整数集合 $A$，记 $A(x)=\\#\\{n\\in A:n\\le x\\}$。\n\n在 $E$ 内，强伪完全性是强限制、弱限制，还是两者皆非？令 $R(x)=E_{\\mathrm{SP}}(x)/E(x)$。当 $x\\to\\infty$ 时，若 $R(x)$ 趋于 $0$，就是强限制。若趋于 $1$，就是弱限制。若两个端点均非其极限，就是两者皆非，其中包括极限不存在的情形。Lean 目标检验强限制这一答案，要求比例趋于 $0$，并排除其余两种情形。",
+      "title": "McCormack–Zelinsky 第 44 问：Euler 形式中的强伪完全性"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-014037-C98B-McCormackZelinskyQ44EulerStrongPseudoperfect",
+  "review_scope": {
+    "boundary_cases": "s≡1 mod 4 forces s>0. The representation makes n>0. E(X)>0 for X≥5. Neither includes absence of a limit.",
+    "correspondence": {
+      "conclusion": "The proposition tests the strong classification by asserting the limit is zero and explicitly excluding weak and neither. This identifies a concrete answer to the source question.",
+      "correspondence": "The actual Target.lean at the frozen source revision matches API bytes and digest. Finite counts are of distinct integers; real thresholds reduce to natural floors. The bilingual readings match.",
+      "definitions": "q44EulerForm, q44StronglyPseudoperfect, q44EulerCount, q44StronglyPseudoperfectEulerCount and q44RelativeDensity match the frozen manuscript.",
+      "hypotheses": "Positive natural integers, prime q, q and s congruent to 1 mod 4, positive m, coprimality. The literal SP condition is the conjunction of the two stated existence conditions.",
+      "reviewer": "site-review-sl5XN6ljkkkYcDQnmdUt7uB01viHWYfElXqM_2Esuvs",
+      "scope": "All Euler forms as defined by the authors; both m parities and all admissible s. The original question is still posed in v4. The pinned later theorem applies by an upper bound on the numerator.",
+      "source_statement": "arXiv:2312.11661v4 §4 Question 44, printed p. 19, definitions pp. 5,15,18–19. v1 §4 Question 45 is the same question."
+    },
+    "dependencies": "Target imports Mathlib.Data.Finset.NatDivisors and Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics. The frozen target has no unproved analytic hypotheses.",
+    "domains": "Natural q,s,m,n,d and cutoffs X; Finset ℕ divisor subsets; real ratio and limits.",
+    "nonvacuity": "The denominator contains all primes congruent to one modulo four; 5 is a witness for all X≥5. The selected conclusion distinguishes the classifications.",
+    "preparer": "site-publication-7961d5a728fc7214e2472c7f863866dbe5c13d6a",
+    "reviewer": "site-review-sl5XN6ljkkkYcDQnmdUt7uB01viHWYfElXqM_2Esuvs",
+    "source_sha256": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842",
+    "target_digest": "6e20795261b1a4b642c7144ce89b7570313fc56d44f67074eb0e0768b13fb502"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tim McCormack",
+      "Joshua Zelinsky"
+    ],
+    "locator": "arXiv:2312.11661v4, §4, Question 44 (p. 19), density definitions (pp. 18–19), and pseudoperfect and strongly pseudoperfect definitions (pp. 5, 15, 18).",
+    "path": "README.md",
+    "prior_credit": "Joshua Zelinsky introduced the Euler-relative strong and weak criteria in 2021. McCormack and Zelinsky’s Proposition 37 supplies the prime-extension obstruction. Amiram Eldar suggested the complementary-divisor condition (OEIS A334405), and McCormack and Zelinsky introduced the name. Wang and Zelinsky’s Corollary 7 proves infinitude of odd examples under the complementary-divisor definition. TrureTuring PR #31740 proves the zero-density result for the larger numerator defined by that condition. This also bounds the numerator using the ordinary pseudoperfect requirement in the wording of v4, p. 15.",
+    "revision": "7961d5a728fc7214e2472c7f863866dbe5c13d6a",
+    "sha256": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842"
+  },
+  "source_digest": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842",
+  "sources": {
+    "README.md": {
+      "sha256": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.NatDivisors\nimport Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics\n\nopen Filter\nopen scoped BigOperators Topology\n\ndef q44EulerForm (n : ℕ) : Prop :=\n  ∃ q s m : ℕ, q.Prime ∧ q % 4 = 1 ∧ s % 4 = 1 ∧ 0 < m ∧\n    Nat.Coprime q m ∧ n = q ^ s * m ^ 2\n\ndef q44StronglyPseudoperfect (n : ℕ) : Prop :=\n  0 < n ∧\n    (∃ S₀ : Finset ℕ, S₀ ⊆ n.properDivisors ∧ (∑ d ∈ S₀, d) = n) ∧\n    (∃ S₁ : Finset ℕ, S₁ ⊆ n.divisors ∧\n      (∀ d ∈ n.divisors, d ∈ S₁ ↔ n / d ∈ S₁) ∧ (∑ d ∈ S₁, d) = 2 * n)\n\nnoncomputable def q44EulerCount (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter q44EulerForm).card\n\nnoncomputable def q44StronglyPseudoperfectEulerCount (X : ℕ) : ℕ := by\n  classical\n  exact ((Finset.Icc 1 X).filter (fun n => q44EulerForm n ∧ q44StronglyPseudoperfect n)).card\n\nnoncomputable def q44RelativeDensity (X : ℕ) : ℝ :=\n  (q44StronglyPseudoperfectEulerCount X : ℝ) / q44EulerCount X\n\ndef q44StrongRestriction : Prop :=\n  Tendsto q44RelativeDensity atTop (𝓝 0)\n\ndef q44WeakRestriction : Prop :=\n  Tendsto q44RelativeDensity atTop (𝓝 1)\n\ndef q44NeitherRestriction : Prop :=\n  ¬ q44StrongRestriction ∧ ¬ q44WeakRestriction\n\ndef wishpool_target_prop : Prop :=\n  q44StrongRestriction ∧ ¬ q44WeakRestriction ∧ ¬ q44NeitherRestriction\n",
+    "state": "preparing",
+    "target_digest": "6e20795261b1a4b642c7144ce89b7570313fc56d44f67074eb0e0768b13fb502"
+  },
+  "target_id": "proposition"
+}

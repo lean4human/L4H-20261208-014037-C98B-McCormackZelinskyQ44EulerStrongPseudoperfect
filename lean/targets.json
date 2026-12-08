@@ -24,6 +24,30 @@
           "value": "任何奇完全数都具有 Euler 形式，且是强伪完全数。计算这一必要条件在 Euler 形式总体中的相对密度，可以量化它排除的候选比例。"
         }
       },
+      "review": {
+        "boundary_cases": "s≡1 mod 4 forces s>0. The representation makes n>0. E(X)>0 for X≥5. Neither includes absence of a limit.",
+        "correspondence": {
+          "conclusion": "The proposition tests the strong classification by asserting the limit is zero and explicitly excluding weak and neither. This identifies a concrete answer to the source question.",
+          "correspondence": "The actual Target.lean at the frozen source revision matches API bytes and digest. Finite counts are of distinct integers; real thresholds reduce to natural floors. The bilingual readings match.",
+          "definitions": "q44EulerForm, q44StronglyPseudoperfect, q44EulerCount, q44StronglyPseudoperfectEulerCount and q44RelativeDensity match the frozen manuscript.",
+          "hypotheses": "Positive natural integers, prime q, q and s congruent to 1 mod 4, positive m, coprimality. The literal SP condition is the conjunction of the two stated existence conditions.",
+          "reviewer": "site-review-sl5XN6ljkkkYcDQnmdUt7uB01viHWYfElXqM_2Esuvs",
+          "scope": "All Euler forms as defined by the authors; both m parities and all admissible s. The original question is still posed in v4. The pinned later theorem applies by an upper bound on the numerator.",
+          "source_statement": "arXiv:2312.11661v4 §4 Question 44, printed p. 19, definitions pp. 5,15,18–19. v1 §4 Question 45 is the same question."
+        },
+        "dependencies": "Target imports Mathlib.Data.Finset.NatDivisors and Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics. The frozen target has no unproved analytic hypotheses.",
+        "domains": "Natural q,s,m,n,d and cutoffs X; Finset ℕ divisor subsets; real ratio and limits.",
+        "evidence": {
+          "audit_sha256": "37071e4175fb1aab98629aa0ec3aeee52a1115ac843f0a1a406e49b429036be5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "532af50d4386b9d1be1b5d1b8228f3c7704b15b4e44dc52976237b6818967591"
+        },
+        "nonvacuity": "The denominator contains all primes congruent to one modulo four; 5 is a witness for all X≥5. The selected conclusion distinguishes the classifications.",
+        "preparer": "site-publication-7961d5a728fc7214e2472c7f863866dbe5c13d6a",
+        "reviewer": "site-review-sl5XN6ljkkkYcDQnmdUt7uB01viHWYfElXqM_2Esuvs",
+        "source_sha256": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842",
+        "target_digest": "6e20795261b1a4b642c7144ce89b7570313fc56d44f67074eb0e0768b13fb502"
+      },
       "source": {
         "authors": [
           "Tim McCormack",
@@ -35,7 +59,7 @@
         "revision": "7961d5a728fc7214e2472c7f863866dbe5c13d6a",
         "sha256": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6e20795261b1a4b642c7144ce89b7570313fc56d44f67074eb0e0768b13fb502"
     }
   }
