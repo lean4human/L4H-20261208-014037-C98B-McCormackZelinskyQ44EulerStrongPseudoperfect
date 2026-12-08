@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-014037-C98B-McCormackZelinskyQ44EulerStrongPseudoperfect",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $E$ be the set of positive integers $q^s m^2$ with $q$ prime, $s,m$ positive integers, $q\\equiv s\\equiv 1\\pmod 4$ and $\\gcd(q,m)=1$. Let $E_{\\mathrm{SP}}$ be the subset of strongly pseudoperfect elements of $E$. For a set $A$ of positive integers, write $A(x)=\\#\\{n\\in A:n\\le x\\}$.\n\nIs being strongly pseudoperfect a strong restriction, a weak restriction, or neither in $E$? Put $R(x)=E_{\\mathrm{SP}}(x)/E(x)$. The restriction is strong if $R(x)$ tends to $0$ as $x\\to\\infty$, weak if it tends to $1$, and neither if it tends to neither endpoint, including when the limit does not exist. The Lean target tests the strong answer by requiring convergence to $0$ and excluding the other two cases.",
+          "title": "McCormack–Zelinsky Question 44 on strong pseudoperfection among Euler forms",
+          "value": "Any odd perfect number lies in the Euler-form set and is strongly pseudoperfect. Measuring this necessary property relative to the Euler-form population quantifies how many of those candidates it excludes."
+        },
+        "zh": {
+          "statement": "令 $E$ 为形如 $q^s m^2$ 的正整数集合，其中 $q$ 为素数，$s,m$ 为正整数，$q\\equiv s\\equiv 1\\pmod 4$，且 $\\gcd(q,m)=1$。令 $E_{\\mathrm{SP}}$ 为 $E$ 中的强伪完全数集合。对正整数集合 $A$，记 $A(x)=\\#\\{n\\in A:n\\le x\\}$。\n\n在 $E$ 内，强伪完全性是强限制、弱限制，还是两者皆非？令 $R(x)=E_{\\mathrm{SP}}(x)/E(x)$。当 $x\\to\\infty$ 时，若 $R(x)$ 趋于 $0$，就是强限制。若趋于 $1$，就是弱限制。若两个端点均非其极限，就是两者皆非，其中包括极限不存在的情形。Lean 目标检验强限制这一答案，要求比例趋于 $0$，并排除其余两种情形。",
+          "title": "McCormack–Zelinsky 第 44 问：Euler 形式中的强伪完全性",
+          "value": "任何奇完全数都具有 Euler 形式，且是强伪完全数。计算这一必要条件在 Euler 形式总体中的相对密度，可以量化它排除的候选比例。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tim McCormack",
+          "Joshua Zelinsky"
+        ],
+        "locator": "arXiv:2312.11661v4, §4, Question 44 (p. 19), density definitions (pp. 18–19), and pseudoperfect and strongly pseudoperfect definitions (pp. 5, 15, 18).",
+        "path": "README.md",
+        "prior_credit": "Joshua Zelinsky introduced the Euler-relative strong and weak criteria in 2021. McCormack and Zelinsky’s Proposition 37 supplies the prime-extension obstruction. Amiram Eldar suggested the complementary-divisor condition (OEIS A334405), and McCormack and Zelinsky introduced the name. Wang and Zelinsky’s Corollary 7 proves infinitude of odd examples under the complementary-divisor definition. TrureTuring PR #31740 proves the zero-density result for the larger numerator defined by that condition. This also bounds the numerator using the ordinary pseudoperfect requirement in the wording of v4, p. 15.",
+        "revision": "7961d5a728fc7214e2472c7f863866dbe5c13d6a",
+        "sha256": "6b63a7dfc6bd20dc2ec4cb0f73bf31ab4083d7dd2bcc83e258e54a20393d4842"
+      },
+      "state": "preparing",
+      "target_digest": "6e20795261b1a4b642c7144ce89b7570313fc56d44f67074eb0e0768b13fb502"
+    }
+  }
 }
